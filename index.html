@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101724"><title>GT7 · Telecomando</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1120;--card:#151e30;--edge:#2b3a51;--txt:#f2f6ff;--muted:#a4b2c7;--blue:#6caeff;--green:#61d4a9;--orange:#ffc77a}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#263d5e,var(--bg) 62%);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:32px 16px 70px}.wrap{max-width:560px;margin:auto}.top{display:flex;align-items:center;gap:12px;margin-bottom:8px}.mark{width:48px;height:48px;border-radius:14px;background:#1f6bc0;display:grid;place-items:center;font-size:26px}h1{font-size:26px;letter-spacing:-.7px;margin:0}p{line-height:1.55}.sub{color:var(--muted);margin:8px 0 23px}.settings{background:var(--card);border:1px solid var(--edge);border-radius:16px;padding:17px;margin-bottom:23px}summary{cursor:pointer;font-weight:650}.fields{margin-top:16px;display:grid;gap:11px}label{font-size:13px;font-weight:600;color:var(--muted)}input{display:block;width:100%;margin-top:7px;background:#0b1424;color:var(--txt);border:1px solid #43536b;padding:12px;border-radius:10px;font-size:16px}.help{font-size:12px;color:var(--muted);margin:4px 0}.section{font-size:13px;letter-spacing:1.4px;font-weight:800;color:#9eb0ca;text-transform:uppercase;margin:26px 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}button{font:inherit;cursor:pointer;border:none;color:white}.command{background:#1b2c44;border:1px solid #37506d;border-radius:14px;min-height:88px;padding:15px 8px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:9px;font-weight:750;font-size:14px;letter-spacing:.1px;transition:background .12s,transform .12s;touch-action:manipulation}.command:active{transform:scale(.97);background:#29486b}.command:disabled{opacity:.55;cursor:progress}.ico{font-size:24px}.wide{grid-column:span 2}.restart{background:#163b35;border-color:#34766c}.force{background:#46301d;border-color:#8f6633}.status{border:1px solid var(--edge);border-radius:14px;min-height:52px;padding:14px;color:var(--muted);font-size:14px;margin-top:22px;line-height:1.4}.status.ok{border-color:#33836e;color:#a8f3d9}.status.err{border-color:#a05757;color:#ffd2d2}.status.warn{border-color:#9c7941;color:#ffe0a6}.save{border-radius:10px;background:#327cd3;padding:11px 16px;font-weight:700;width:100%}.foot{font-size:12px;color:#91a1bb;line-height:1.6;margin-top:22px}.pill{display:inline-block;background:#273955;border:1px solid #435877;padding:3px 8px;border-radius:7px}.link{color:#8fbdff}dialog{border:1px solid #52657b;border-radius:16px;padding:24px;max-width:min(360px,calc(100vw - 32px));background:#182337;color:white}dialog::backdrop{background:#000b}.actions{display:flex;gap:10px;margin-top:20px}.actions button{flex:1;padding:12px;border-radius:9px;background:#2c4363}.actions button.confirm{background:#a46a26}code{font-size:12px}
+</style>
+</head>
+<body><main class="wrap">
+<div class="top"><div class="mark">🏁</div><div><h1>GT7 Telecomando</h1><div style="font-size:13px;color:#a4b2c7">Comandi ntfy · iPhone</div></div></div>
+<p class="sub">Un tocco invia il comando al tuo topic ntfy. La risposta arriva attraverso le normali notifiche del bot sul PC.</p>
+<details class="settings" id="config"><summary>⚙️ Configura collegamento ntfy</summary><div class="fields">
+<label>Server ntfy<input id="server" type="url" placeholder="https://ntfy.sh" autocomplete="url" spellcheck="false"></label>
+<label>Nome del topic<input id="topic" type="text" placeholder="Inserisci il topic già usato dal bot" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<label>Chiave controllo remoto (64 caratteri esadecimali)<input id="remote-key" type="password" placeholder="secret_hex da gt7_remote_key.json" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<button class="save" id="save" type="button">Salva su questo dispositivo</button>
+<p class="help">Se la pagina è aperta in anteprima da ChatGPT o File su iPhone, il salvataggio potrebbe essere bloccato: per un uso stabile serve aprire la pagina come sito HTTPS in Safari.</p><p class="help">La chiave privata si genera sul PC con <code>py gt7_remote_setup.py</code>. Non caricarla mai su GitHub. Inserisci il topic che usa <code>gt7_ntfy_config.json</code> sul PC. Il nome non è incluso nel file e non viene inviato ad altri servizi. I dati sono salvati solo nel browser su questo dispositivo.</p>
+</div></details>
+<div class="section">Informazioni</div><div class="grid">
+<button class="command" data-cmd="STATO"><span class="ico">📊</span>STATO</button>
+<button class="command" data-cmd="TOTALE"><span class="ico">💰</span>TOTALE</button>
+<button class="command" data-cmd="ULTIMA GARA"><span class="ico">🏁</span>ULTIMA GARA</button>
+<button class="command" data-cmd="TEMPI"><span class="ico">⏱️</span>TEMPI</button>
+<button class="command" data-cmd="ERRORI"><span class="ico">⚠️</span>ERRORI</button>
+<button class="command" data-cmd="SCREENSHOT"><span class="ico">📸</span>SCREENSHOT</button>
+</div>
+<div class="section">Recupero remoto</div><div class="grid">
+<button class="command restart" data-cmd="RIPARTI"><span class="ico">▶️</span>RIPARTI</button>
+<button class="command force" data-cmd="X+RIPARTI"><span class="ico">🎮</span>X+RIPARTI</button>
+</div>
+<div id="status" class="status" role="status" aria-live="polite">Configura il topic, quindi premi un pulsante.</div>
+<p class="foot"><strong>Nota:</strong> <span class="pill">STATO</span>, <span class="pill">TOTALE</span>, <span class="pill">ULTIMA GARA</span>, <span class="pill">TEMPI</span> ed <span class="pill">ERRORI</span> sono supportati dal bot che hai condiviso. <span class="pill">SCREENSHOT</span>, <span class="pill">RIPARTI</span> e <span class="pill">X+RIPARTI</span> richiedono il nuovo bot e lo script V5.4.8 sul PC, oltre alla chiave privata per firmare le richieste. ATTENZIONE: su ntfy.sh i topic non sono privati. Screenshot e notifiche potrebbero essere visibili a chi conosce il topic. La firma protegge solo i comandi remoti.</p>
+<dialog id="dialog"><strong id="question">Confermi?</strong><p id="explain" style="font-size:14px;color:#c4cedc"></p><div class="actions"><button id="cancel" type="button">Annulla</button><button id="confirm" class="confirm" type="button">Invia comando</button></div></dialog>
+</main>
+<script>
+'use strict';
+const serverInput=document.querySelector('#server'),topicInput=document.querySelector('#topic'),out=document.querySelector('#status'),config=document.querySelector('#config');
+const key='gt7-telecomando-config-v1', secretInput=document.querySelector('#remote-key');
+try{const cfg=JSON.parse(localStorage.getItem(key)||'{}');serverInput.value=cfg.server||'https://ntfy.sh';topicInput.value=cfg.topic||'';secretInput.value=cfg.secret_hex||'';}catch{serverInput.value='https://ntfy.sh';}
+config.open=!topicInput.value;
+function report(message,cls=''){out.className='status '+cls;out.textContent=message;}
+function readCfg(){const server=serverInput.value.trim().replace(/\/+$/,'');const topic=topicInput.value.trim();if(!/^https:\/\/[a-z\d.-]+(?::\d+)?$/i.test(server))throw Error('Inserisci un server HTTPS valido, senza percorsi.');if(!topic||topic.includes('/')||topic.length>180)throw Error('Inserisci il topic ntfy corretto, senza /');const secret_hex=secretInput.value.trim().toLowerCase();if(secret_hex && !/^[0-9a-f]{64}$/.test(secret_hex))throw Error('La chiave deve contenere 64 caratteri esadecimali.');return {server,topic,secret_hex};}
+document.querySelector('#save').addEventListener('click',()=>{
+ let cfg;try{cfg=readCfg();}catch(e){report(e.message,'err');return;}
+ try{localStorage.setItem(key,JSON.stringify(cfg));config.open=false;report('Impostazioni salvate sul dispositivo. Prova STATO.','ok');}
+ catch(e){config.open=false;report('Topic impostato per questa apertura, ma il browser non consente di salvarlo. Apri la pagina in Safari da un sito HTTPS per conservarlo.','warn');}
+});
+async function signedCommand(secret,cmd){
+ if(!/^[a-f0-9]{64}$/.test(secret||''))throw Error('Prima salva la chiave privata generata sul PC.');
+ if(!window.crypto?.subtle)throw Error('Questo browser non supporta la firma sicura: apri Safari via HTTPS.');
+ const keybytes=new Uint8Array(secret.match(/.{2}/g).map(x=>parseInt(x,16)));
+ const key=await crypto.subtle.importKey('raw',keybytes,{name:'HMAC',hash:'SHA-256'},false,['sign']);
+ const timestamp=Math.floor(Date.now()/1000).toString();
+ const nonce=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');
+ const data=timestamp+'|'+nonce+'|'+cmd;
+ const signature=new Uint8Array(await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(data)));
+ const sig=[...signature].map(x=>x.toString(16).padStart(2,'0')).join('');
+ return 'GT7AUTH|'+data+'|'+sig;
+}
+let pending=false;const buttons=[...document.querySelectorAll('[data-cmd]')];
+async function send(cmd){if(pending)return;let cfg;try{cfg=readCfg();}catch(e){config.open=true;report(e.message,'err');return;}pending=true;buttons.forEach(b=>b.disabled=true);report('Invio di '+cmd+' in corso…');
+try{const remote=['SCREENSHOT','RIPARTI','X+RIPARTI'].includes(cmd);const body=remote?await signedCommand(cfg.secret_hex,cmd):cmd;const res=await fetch(cfg.server+'/'+encodeURIComponent(cfg.topic),{method:'POST',mode:'cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},body,cache:'no-store'});if(!res.ok)throw Error('ntfy ha risposto HTTP '+res.status);report('Comando '+cmd+' pubblicato su ntfy. La risposta arriverà nella web chat / nelle notifiche, se il bot lo supporta.','ok');}
+catch(e){report('Invio non confermato ('+e.message+'). Controlla server/topic e autorizzazioni CORS. Non ritentare subito: il comando potrebbe essere stato pubblicato.','err');}
+finally{pending=false;buttons.forEach(b=>b.disabled=false);}}
+const dialog=document.querySelector('#dialog');let requestCmd='';document.querySelector('#cancel').addEventListener('click',()=>dialog.close());document.querySelector('#confirm').addEventListener('click',()=>{dialog.close();send(requestCmd);});
+buttons.forEach(b=>b.addEventListener('click',()=>{const cmd=b.dataset.cmd;if(cmd==='RIPARTI'||cmd==='X+RIPARTI'){requestCmd=cmd;document.querySelector('#question').textContent='Inviare '+cmd+'?';document.querySelector('#explain').textContent=cmd==='X+RIPARTI'?'Invierà UNA pressione X prima del controllo visivo. Usalo solo quando conosci la schermata.':'Tenterà il riavvio solo se identifica Risultati o Inizia selezionato.';dialog.showModal();return;}send(cmd);}));
+</script></body></html>
